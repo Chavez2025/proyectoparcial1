@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Enlaces Registrados{% endblock %}
+
+{% block content %}
+<section class="hero-section mb-4">
+    <h1 class="display-6 fw-bold">Listado de Enlaces</h1>
+    <p class="text-muted mb-0">Visualiza la informacion almacenada en MySQL y MongoDB en una sola vista.</p>
+</section>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>URL original</th>
+                        <th>URL corta</th>
+                        <th>Imagen</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for link in links %}
+                    <tr>
+                        <td>{{ link.id }}</td>
+                        <td>
+                            <a href="{{ link.original_url }}" target="_blank">{{ link.original_url }}</a>
+                        </td>
+                        <td>
+                            <a href="{{ link.short_url }}" target="_blank">{{ link.short_url }}</a>
+                        </td>
+                        <td>
+                            {% if link.image_url %}
+                                <img src="{{ link.image_url }}" alt="Imagen" class="preview-image">
+                            {% else %}
+                                <span class="text-muted">Sin imagen</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ link.description }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">No hay enlaces registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

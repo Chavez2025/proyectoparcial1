@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Enlace{% endblock %}
+
+{% block content %}
+<section class="hero-section mb-4">
+    <h1 class="display-6 fw-bold">Gestiona y Acorta Tus Enlaces</h1>
+    <p class="text-muted mb-0">Ingresa la URL original, una imagen representativa y una descripcion para generar un enlace corto.</p>
+</section>
+
+<div class="card shadow-sm form-card">
+    <div class="card-body p-4">
+        <form action="{{ url_for('link.shorten_link') }}" method="POST">
+            <div class="mb-3">
+                <label for="original_url" class="form-label">URL original</label>
+                <input
+                    type="url"
+                    class="form-control"
+                    id="original_url"
+                    name="original_url"
+                    placeholder="https://ejemplo.com/pagina-larga"
+                    required
+                >
+            </div>
+            <div class="mb-3">
+                <label for="image_url" class="form-label">URL de la imagen</label>
+                <input
+                    type="url"
+                    class="form-control"
+                    id="image_url"
+                    name="image_url"
+                    placeholder="https://ejemplo.com/imagen.jpg"
+                    required
+                >
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Descripcion</label>
+                <textarea
+                    class="form-control"
+                    id="description"
+                    name="description"
+                    rows="3"
+                    placeholder="Describe brevemente el contenido del enlace"
+                    required
+                ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary px-4">Acortar enlace</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+:root {
+    --brand-primary: #0f4c81;
+    --brand-accent: #f2a65a;
+    --bg-soft: #f4f7fb;
+}
+
+body {
+    background: radial-gradient(circle at top left, #ffffff 10%, #eef4ff 70%);
+    min-height: 100vh;
+}
+
+.custom-navbar {
+    background: linear-gradient(90deg, var(--brand-primary), #1a659e);
+}
+
+.custom-navbar .navbar-brand,
+.custom-navbar .nav-link {
+    color: #ffffff;
+}
+
+.custom-navbar .nav-link:hover {
+    color: var(--brand-accent);
+}
+
+.hero-section {
+    background: #ffffff;
+    border-left: 6px solid var(--brand-accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.08);
+}
+
+.form-card {
+    border: none;
+    border-radius: 14px;
+}
+
+.btn-primary {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.btn-primary:hover {
+    background-color: #0d3d67;
+    border-color: #0d3d67;
+}
+
+.preview-image {
+    width: 88px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #d9e2ef;
+}
